@@ -11,7 +11,11 @@
 //
 //
 module alus(
-  input
+  input clk
+  output [63:0]out
+  input [63:0]inp1
+  input [63:0]inp2
 );
+  
   
 endmodule
