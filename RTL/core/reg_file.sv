@@ -33,10 +33,10 @@ module reg_file(
     input logic rst,
    // input logic we[7],
    // input logic re[7],
-    input logic [4:0]readdr[7],
-    input logic [4:0]weaddr[7], 
-    output logic [XLEN-1:0]out[7],
-    input logic [XLEN-1:0]inp[7]
+    input logic [0:4]readdr[7],
+    input logic [0:4]weaddr[7], 
+    output logic [0:XLEN-1]out[7],
+    input logic [0:XLEN-1]inp[7]
     );
     import common_pkg::regs1;
     regs1 regsuper;
@@ -46,7 +46,7 @@ module reg_file(
         regsuper[i] = '0;
       end
     end
-    always_ff @(posedge clk) begin : reg1fs
+    always_ff @(posedge clk or posedge rst) begin : reg1fs
       if (rst == 1'b1) begin
         regsuper <='{default:'0};
       end else begin

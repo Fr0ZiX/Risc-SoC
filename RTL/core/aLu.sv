@@ -12,9 +12,9 @@
 //
 module alus(
   input clk
-  output [63:0]out
-  input [63:0]inp1
-  input [63:0]inp2
+  output [0:XLEN-1]out
+  input [0:XLEN-1]inp1
+  input [0:XLEN-1]inp2
 );
   
   
