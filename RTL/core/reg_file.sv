@@ -41,11 +41,6 @@ module reg_file(
     import common_pkg::regs1;
     regs1 regsuper;
     
-    initial  begin
-      foreach (regsuper[i]) begin
-        regsuper[i] = '0;
-      end
-    end
     always_ff @(posedge clk or posedge rst) begin : reg1fs
       if (rst == 1'b1) begin
         regsuper <='{default:'0};
@@ -58,7 +53,7 @@ module reg_file(
       end
     end
     always_comb begin : reder 
-      for(int j; j<7; j++) begin
+      for(int j=0; j<7; j++) begin
           out[j] <= regsuper[j];
         end
     end

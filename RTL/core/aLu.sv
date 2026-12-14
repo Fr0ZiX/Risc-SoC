@@ -1,3 +1,4 @@
+
 // SPDX-FileCopyrightText: 2026 Fr0ZiX <fallenxrenorg@gmail.com>
 // SPDX-License-Identifier: CERN-OHL-S-2.0
 //
@@ -9,12 +10,14 @@
 //
 //
 //
-//
-module alus(
-  input clk
-  output [0:XLEN-1]out
-  input [0:XLEN-1]inp1
-  input [0:XLEN-1]inp2
+`timescale 1ns / 1ps
+
+import common_pkg::XLEN;
+module aLu(
+  input logic clk,
+  output logic [0:XLEN-1]out,
+  input logic [0:XLEN-1]inp1,
+  input logic [0:XLEN-1]inp2
 );
   
   

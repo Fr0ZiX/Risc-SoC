@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 // SPDX-FileCopyrightText: 2026 Fr0ZiX <fallenxrenorg@gmail.com>
 // SPDX-License-Identifier: CERN-OHL-S-2.0
 //
@@ -6,7 +7,7 @@
 // You may obtain a copy of the License at https://gitlab.com/ohwr/project/cernohl/-/wikis/uploads/819d71bea3458f71fba6cf4fb0f2de6b/cern_ohl_s_v2.txt
 import common_pkg::XLEN;
 
-module reg_file(
+module register_file(
     input logic clk,
     input logic rst,
    // input logic we[7],
@@ -19,11 +20,7 @@ module reg_file(
     import common_pkg::regs1;
     regs1 regsuper;
     
-    initial  begin
-      foreach (regsuper[i]) begin
-        regsuper[i] = '0;
-      end
-    end
+
     always_ff @(posedge clk) begin : reg1fs
       if (rst == 1'b1) begin
         regsuper <='{default:'0};
@@ -36,7 +33,8 @@ module reg_file(
       end
     end
     always_comb begin : reder 
-      for(int j; j<7; j++) begin
+      for(int j=0; j<7; j++) begin
+          
           out[j] <= regsuper[j];
         end
     end
