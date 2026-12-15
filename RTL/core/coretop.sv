@@ -31,4 +31,14 @@ module coretop(
     input clk,
     input rst
     );
+    logic [0:255]instr_package;
+
+    decoder_top u_decT (
+    .clk(clk),
+    .rst(rst),
+    .instr_package(instr_package)
+    );
+    REGTOP u_regs_Top(.clk(clk),
+    .rst(rst)
+    );
 endmodule

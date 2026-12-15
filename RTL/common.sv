@@ -43,8 +43,8 @@ package common_pkg;
     parameter int MSR_PMM = (63 - 61);
     parameter int MSR_RI  = (63 - 62);
     parameter int MSR_LE  = (63 - 63);
-    typedef logic [9:0] spr_num_t;
-    typedef logic [XLEN-1:0]registor1;
+    typedef logic [0:9] spr_num_t;
+    typedef logic [0:XLEN-1]registor1;
     typedef registor1 regs1 [0:31];
     
     function automatic spr_num_t decode_spr_num(input logic [31:0] insn);
