@@ -38,7 +38,11 @@ module coretop(
     .rst(rst),
     .instr_package(instr_package)
     );
-    REGTOP u_regs_Top(.clk(clk),
+    reg_file u_reg_fileGPR(.clk(clk),
     .rst(rst)
+    );
+    register_file u_register_fileGPR(
+        .clk(clk),
+        .rst(rst)
     );
 endmodule

@@ -53,8 +53,8 @@ module reg_file(
       end
     end
     always_comb begin : reder 
-      for(int j=0; j<7; j++) begin
-          out[j] <= regsuper[j];
+      for(int j=0; j<8; j++) begin
+          out[j] <= regsuper[readdr[j]];
         end
     end
         

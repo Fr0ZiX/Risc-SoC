@@ -28,11 +28,7 @@ module decoder_top(
         for (int i =0 ; i<8; i++) begin
             instr[i] = instr_package[i*32+:32];
             prefix[i] = (instr_package[i*32 +:6]==6'b000001);
-            case (prefix[i])
-                1'b0 : ;
-                1'b1 : prefix_word[i] <= instr[i][6:31];
-                default: ;
-            endcase
+            prefix_word[i] <= instr[i][6:31];
         end
     end
     always_ff @(posedge clk) begin : prefix_v
