@@ -15,25 +15,25 @@ import common_pkg::XLEN;
 module decoder_top(
     input logic clk,
     input logic rst,
-    input logic [0:255]instr_package
+    input logic [255:0]instr_package
     
     );
     // кароч надо проверку префиксов тут реализовать потомуц что критического пути нетцу надеюсь понятно броу все
-    logic [0:31]instr [0:7];
-    logic [0:7]prefix;
-    logic [0:25]prefix_word [0:7];
+    logic [31:0]instr [7:0];
+    logic [7:0]prefix;
+    logic [25:0]prefix_word [7:0];
     logic ltn;
-    logic [0:25] ltw;
+    logic [25:0] ltw;
     always_comb begin
         for (int i =0 ; i<8; i++) begin
             instr[i] = instr_package[i*32+:32];
             prefix[i] = (instr_package[i*32 +:6]==6'b000001);
-            prefix_word[i] <= instr[i][6:31];
+            prefix_word[i] = instr[i][31:25];
         end
     end
     always_ff @(posedge clk) begin : prefix_v
-        ltn <= prefix[7];
-        ltw <= prefix_word[7];
+        ltn = prefix[7];
+        ltw = prefix_word[7];
     end
     decoder_master0 u_decmast_0 (
     .clk(clk),

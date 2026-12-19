@@ -11,11 +11,11 @@ module top (
   input logic clk,
   input logic uart_rx,
   input logic rst,
-  output logic led[0:3],
+  output logic led[3:0],
   output logic uart_tx,
   output logic sd_clk,
   inout wire sd_cmd, // двунаправленная линия команд
-  inout wire [0:3] sd_dat, //4 двунаправленные линии данных
+  inout wire [3:0] sd_dat, //4 двунаправленные линии данных
   output logic ddr4_ck_p, ddr4_ck_n //дифференциальный тактовый сигнал памяти
   
 );

@@ -11,12 +11,12 @@ module decoder_master6(
   input logic clk,
   input logic rst,
   input logic prefix,
-  input logic [0:31]instruct,
-  input logic [0:26]prefix_word,
+  input logic [31:0]instruct,
+  input logic [31:0]prefix_word,
   output logic reverse_switch
 );
-  logic [0:5]opcode;
-  assign opcode = instruct[0:5];
+  logic [5:0]opcode;
+  assign opcode = instruct[5:0];
   always_ff @(posedge clk) begin : blockName
     case (prefix)
       1'b0: begin

@@ -10,7 +10,7 @@
 
 import common_pkg::XLEN;
 module plusminusequals(
-    input logic [0:XLEN-1] instrsu,
+    input logic [XLEN-1:0] instrsu,
     input logic regsuper
 );
 

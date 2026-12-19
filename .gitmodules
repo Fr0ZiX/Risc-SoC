@@ -1,0 +1,3 @@
+[submodule "lib/bedrock-rtl"]
+	path = lib/bedrock-rtl
+	url = https://github.com/xlsynth/bedrock-rtl.git
